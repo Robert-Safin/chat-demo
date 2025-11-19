@@ -10,11 +10,21 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body data-controller="toggle">
     <%= render "shared/navbar" %>
-    <div class="container my-4">
-      <%= render "shared/flashes" %>
-      <%= yield %>
+    <%= link_to "#", class: "d-none nav-link text-dark", data: {action:"click->toggle#call", toggle_target: "show"} do %>
+      <i class="fa-regular fa-square-caret-right"></i>
+    <% end %>
+    <div class="container-fluid">
+    <div class="row">
+      <nav class="col-md-2 sidebar pt-3">
+        <%= render "shared/sidebar", challenges: @challenges %>
+      </nav>
+      <div class="col-md-10 my-4">
+        <%= render "shared/flashes" %>
+        <%= yield %>
+      </div>
     </div>
+  </div>
   </body>
 </html>
